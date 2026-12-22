@@ -18,7 +18,6 @@ Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e Jav
 - Mensagens salvas no MySQL por uma API REST, com validação também no servidor
 - Erro exibido na própria página quando o envio falha, sem perder o que foi digitado
 - Página de administração com login para ler e gerenciar as mensagens
-- Página de administração com login para ler e gerenciar as mensagens
 - Página de agradecimento que cumprimenta o usuário pelo nome
 - Layout responsivo (funciona bem em dispositivos móveis)
 - Modo escuro automático, que acompanha o tema do sistema
@@ -50,12 +49,11 @@ Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e Jav
 └── backend/          # API em Spring Boot
     └── src/
         ├── main/java/br/com/horizonte/contato/
-        │   ├── config/      # CORS, login e segurança, login e segurança
+        │   ├── config/      # CORS, login e segurança
         │   ├── controller/  # Endpoints e tratamento de erros
         │   ├── dto/         # Dados de entrada e saída da API
         │   ├── model/       # Entidade Contato
         │   └── repository/  # Acesso ao banco
-        ├── main/resources/static/admin/  # Telas da administração
         ├── main/resources/static/admin/  # Telas da administração
         └── test/            # Testes com H2
 ```
@@ -94,7 +92,6 @@ No PowerShell:
 cd backend
 $env:DB_SENHA = "a-senha-que-você-criou"
 $env:ADMIN_SENHA = "outra-senha-com-12-caracteres-ou-mais"
-$env:ADMIN_SENHA = "outra-senha-com-12-caracteres-ou-mais"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -120,8 +117,6 @@ cd backend
 | Variável | Obrigatória | Valor padrão |
 | --- | --- | --- |
 | `DB_SENHA` | Sim | — |
-| `ADMIN_SENHA` | Sim (mínimo de 12 caracteres) | — |
-| `ADMIN_USUARIO` | Não | `admin` |
 | `ADMIN_SENHA` | Sim (mínimo de 12 caracteres) | — |
 | `ADMIN_USUARIO` | Não | `admin` |
 | `DB_USUARIO` | Não | `contato_app` |
@@ -150,26 +145,12 @@ Em `/admin`, no endereço do Backend, o administrador lê, responde, marca como 
 - Proteção contra CSRF e política de conteúdo (CSP) contra scripts injetados
 - CORS liberado apenas para o envio do formulário; rotas não previstas são negadas
 
-## Página de administração
-
-Em `/admin`, no endereço do Backend, o administrador lê, responde, marca como lidas e exclui as mensagens.
-
-- Login com Spring Security e senha definida só por variável de ambiente
-- Bloqueio de 15 minutos após 5 senhas erradas do mesmo endereço
-- Proteção contra CSRF e política de conteúdo (CSP) contra scripts injetados
-- CORS liberado apenas para o envio do formulário; rotas não previstas são negadas
-
 ## Endpoints
 
 | Método | Rota | Descrição | Respostas |
 | --- | --- | --- | --- |
 | `GET` | `/api/ping` | Verifica se a API está no ar | `200` |
 | `POST` | `/api/contatos` | Valida e salva um contato | `201` ou `400` |
-| `GET` | `/api/admin/contatos` | Lista os contatos 🔒 | `200` ou `401` |
-| `PATCH` | `/api/admin/contatos/{id}` | Marca como lida ou não lida 🔒 | `200`, `400`, `401`, `403` ou `404` |
-| `DELETE` | `/api/admin/contatos/{id}` | Exclui um contato 🔒 | `204`, `401`, `403` ou `404` |
-
-🔒 Exige login de administrador.
 | `GET` | `/api/admin/contatos` | Lista os contatos 🔒 | `200` ou `401` |
 | `PATCH` | `/api/admin/contatos/{id}` | Marca como lida ou não lida 🔒 | `200`, `400`, `401`, `403` ou `404` |
 | `DELETE` | `/api/admin/contatos/{id}` | Exclui um contato 🔒 | `204`, `401`, `403` ou `404` |
