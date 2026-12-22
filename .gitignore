@@ -9,3 +9,8 @@ desktop.ini
 
 # Dependências (caso alguma ferramenta seja adicionada no futuro)
 node_modules/
+
+# Segredos
+.env
+.env.*
+*senhas*.txt

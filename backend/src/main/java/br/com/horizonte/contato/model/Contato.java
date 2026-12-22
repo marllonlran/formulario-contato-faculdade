@@ -47,6 +47,9 @@ public class Contato {
     @Column(name = "criado_em", nullable = false)
     private LocalDateTime criadoEm;
 
+    @Column(nullable = false)
+    private boolean lida;
+
     // Exigido pelo JPA
     protected Contato() {
     }
@@ -107,5 +110,13 @@ public class Contato {
 
     public LocalDateTime getCriadoEm() {
         return criadoEm;
+    }
+
+    public boolean isLida() {
+        return lida;
+    }
+
+    public void setLida(boolean lida) {
+        this.lida = lida;
     }
 }

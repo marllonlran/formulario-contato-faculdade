@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Mensagens — Administração</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/comum.js" defer></script>
+  <script src="/admin/painel.js" defer></script>
+</head>
+
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <div>
+        <h1>Mensagens</h1>
+        <p class="secundario" id="resumo" role="status">Carregando…</p>
+      </div>
+      <button class="discreto" id="sair" type="button">Sair</button>
+    </header>
+
+    <div class="ferramentas">
+      <label class="filtro"><input type="checkbox" id="somente-nao-lidas"> Mostrar só as não lidas</label>
+      <button class="discreto" id="atualizar" type="button">Atualizar</button>
+    </div>
+
+    <p class="aviso-erro" id="erro" role="alert" hidden></p>
+    <div id="lista"></div>
+    <p class="cartao vazio" id="vazio" hidden>Nenhuma mensagem por aqui.</p>
+    <button class="discreto" id="carregar-mais" type="button" hidden>Carregar mais</button>
+  </main>
+
+  <template id="modelo-mensagem">
+    <details class="cartao mensagem">
+      <summary>
+        <span class="linha-titulo">
+          <span class="nome"></span>
+          <span class="etiqueta">Nova</span>
+          <time class="secundario"></time>
+        </span>
+        <span class="assunto"></span>
+        <span class="setor secundario"></span>
+      </summary>
+      <p class="texto"></p>
+      <dl>
+        <dt>E-mail</dt>
+        <dd class="email"></dd>
+        <dt>Telefone</dt>
+        <dd class="telefone"></dd>
+        <dt>Perfil</dt>
+        <dd class="perfil"></dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao responder">Responder</a>
+        <button class="discreto alternar-lida" type="button"></button>
+        <button class="discreto perigo excluir" type="button">Excluir</button>
+      </div>
+    </details>
+  </template>
+</body>
+
+</html>
