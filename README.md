@@ -4,7 +4,7 @@ Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e Jav
 
 🔗 **Demonstração:** https://marllonlran.github.io/formulario-contato-faculdade/
 
-> O GitHub Pages publica só o Frontend. Enquanto a API não estiver hospedada, o envio pela demonstração mostra uma mensagem de erro.
+> O GitHub Pages publica o Frontend; a API e o MySQL ficam hospedados no Railway.
 
 ## Funcionalidades
 
@@ -33,6 +33,7 @@ Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e Jav
 | Java 25 e Spring Boot 4.2 | API REST (Web MVC, Validation e Data JPA) |
 | MySQL | Banco de dados da aplicação |
 | H2, JUnit e MockMvc | Testes automatizados, com banco em memória |
+| Docker e Railway | Empacotamento e hospedagem do Backend |
 
 ## Estrutura do projeto
 
@@ -119,6 +120,17 @@ cd backend
 
 No Frontend, o endereço da API publicada fica na constante `URL_API_PRODUCAO`, no início de `js/main.js`. Em `localhost`, o formulário usa sempre `http://localhost:8080`.
 
+A porta da API também pode ser trocada pela variável `PORT` (padrão `8080`).
+
+### Publicar uma nova versão da API
+
+Com a CLI do Railway instalada e conectada ao projeto:
+
+```powershell
+cd backend
+railway up . --path-as-root --service api
+```
+
 ## Endpoints
 
 | Método | Rota | Descrição | Respostas |
@@ -195,7 +207,7 @@ Resposta `400`:
 ## Próximos passos
 
 - [x] Enviar os dados para um Backend em Java com Spring Boot e MySQL
-- [ ] Hospedar o Backend para que o envio funcione no site publicado
+- [x] Hospedar o Backend para que o envio funcione no site publicado
 - [x] Adicionar modo escuro com `prefers-color-scheme`
 - [x] Vincular as mensagens de erro aos campos com `aria-describedby`
 - [x] Colocar o grupo de chips em um `<fieldset>` próprio

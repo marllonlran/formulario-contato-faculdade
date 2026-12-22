@@ -1,6 +1,6 @@
-// Endereço da API quando o site está publicado (ex.: "https://minha-api.exemplo.com").
-// Enquanto estiver vazio, o envio pelo site publicado mostra uma mensagem de erro.
-const URL_API_PRODUCAO = "";
+// Endereço da API usado pelo site publicado.
+// Se ficar vazio, o envio pelo site publicado mostra uma mensagem de erro.
+const URL_API_PRODUCAO = "https://api-production-4a282670.up.railway.app";
 const URL_API_LOCAL = "http://localhost:8080";
 
 const EM_AMBIENTE_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
