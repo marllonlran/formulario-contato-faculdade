@@ -1,8 +1,8 @@
-# Fale Conosco — Faculdade Horizonte
+# Fale conosco — Faculdade Horizonte
 
 Página de contato de uma faculdade fictícia, desenvolvida com **HTML, CSS e JavaScript puros** (sem frameworks). O projeto começou como um exercício de Frontend para praticar marcação semântica, estilização responsiva e interatividade básica.
 
-🔗 **Demonstração:** https://eumarllonlran.github.io/formulario-contato-faculdade/
+🔗 **Demonstração:** https://marllonlran.github.io/formulario-contato-faculdade/
 
 ## Funcionalidades
 
@@ -45,7 +45,7 @@ Não é preciso instalar nada:
 
 1. Baixe ou clone o repositório
    ```bash
-   git clone https://github.com/eumarllonlran/formulario-contato-faculdade.git
+   git clone https://github.com/marllonlran/formulario-contato-faculdade.git
    ```
 2. Abra o `index.html` no navegador
 
@@ -93,4 +93,4 @@ Não é preciso instalar nada:
 
 ## Autor
 
-Desenvolvido por **Marllon Lorran** — [LinkedIn](https://www.linkedin.com/in/eumarllonlran0/) · [GitHub](https://github.com/eumarllonlran)
+Desenvolvido por **Marllon Lorran** — [LinkedIn](https://www.linkedin.com/in/marllonlran/) · [GitHub](https://github.com/marllonlran)
