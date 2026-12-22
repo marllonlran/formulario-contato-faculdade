@@ -1,3 +1,12 @@
+// Endereço da API quando o site está publicado (ex.: "https://minha-api.exemplo.com").
+// Enquanto estiver vazio, o envio pelo site publicado mostra uma mensagem de erro.
+const URL_API_PRODUCAO = "";
+const URL_API_LOCAL = "http://localhost:8080";
+
+const EM_AMBIENTE_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const URL_API = EM_AMBIENTE_LOCAL ? URL_API_LOCAL : URL_API_PRODUCAO;
+
+const ERRO_GENERICO = "Não foi possível enviar sua mensagem. Tente novamente em alguns minutos.";
 const CHAVE_ARMAZENAMENTO = "nome-contato";
 
 function formatarTelefone(valor) {
@@ -34,10 +43,51 @@ function recuperarNome() {
     }
 }
 
+function lerDados(formulario) {
+    const dados = Object.fromEntries(new FormData(formulario));
+
+    for (const campo in dados) {
+        dados[campo] = dados[campo].trim();
+    }
+
+    dados.consentimento = formulario.elements["consentimento"].checked;
+    return dados;
+}
+
+// Devolve null quando o contato foi salvo ou o texto do erro quando não foi.
+async function enviarContato(dados) {
+    if (!URL_API) {
+        return ERRO_GENERICO;
+    }
+
+    try {
+        const resposta = await fetch(`${URL_API}/api/contatos`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dados),
+        });
+
+        if (resposta.status === 201) {
+            return null;
+        }
+
+        if (resposta.status === 400) {
+            const { mensagem, erros } = await resposta.json();
+            return [mensagem, ...Object.values(erros)].join(" ");
+        }
+
+        return ERRO_GENERICO;
+    } catch {
+        return ERRO_GENERICO;
+    }
+}
+
 function configurarFormulario(formulario) {
     const { mensagem, telefone } = formulario.elements;
     const contador = document.getElementById("contador");
     const botaoEnviar = formulario.querySelector('button[type="submit"]');
+    const textoBotao = botaoEnviar.textContent;
+    const erroEnvio = document.getElementById("erro-envio");
 
     const atualizarContador = () => {
         contador.textContent = `${mensagem.value.length} / ${mensagem.maxLength}`;
@@ -50,13 +100,25 @@ function configurarFormulario(formulario) {
         telefone.value = formatarTelefone(telefone.value);
     });
 
-    formulario.addEventListener("submit", (evento) => {
+    formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault();
 
+        erroEnvio.hidden = true;
         botaoEnviar.disabled = true;
         botaoEnviar.textContent = "Enviando…";
 
-        salvarNome(formulario.elements["nome"].value.trim());
+        const dados = lerDados(formulario);
+        const erro = await enviarContato(dados);
+
+        if (erro) {
+            erroEnvio.textContent = erro;
+            erroEnvio.hidden = false;
+            botaoEnviar.disabled = false;
+            botaoEnviar.textContent = textoBotao;
+            return;
+        }
+
+        salvarNome(dados.nome);
         window.location.href = formulario.action;
     });
 }

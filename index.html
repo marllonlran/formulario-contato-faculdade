@@ -31,13 +31,13 @@
         <div class="linha">
           <div class="campo">
             <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" autocomplete="given-name"
+            <input type="text" id="nome" name="nome" maxlength="100" autocomplete="given-name"
               aria-describedby="erro-nome" required>
             <small class="erro" id="erro-nome">Informe seu nome.</small>
           </div>
           <div class="campo">
             <label for="sobrenome">Sobrenome</label>
-            <input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name"
+            <input type="text" id="sobrenome" name="sobrenome" maxlength="100" autocomplete="family-name"
               aria-describedby="erro-sobrenome" required>
             <small class="erro" id="erro-sobrenome">Informe seu sobrenome.</small>
           </div>
@@ -46,7 +46,7 @@
         <div class="linha">
           <div class="campo">
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@exemplo.com"
+            <input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"
               aria-describedby="erro-email" required>
             <small class="erro" id="erro-email">Informe um e-mail válido.</small>
           </div>
@@ -116,6 +116,8 @@
         <input type="checkbox" name="consentimento" required>
         <span>Autorizo a Faculdade Horizonte a entrar em contato comigo sobre esta solicitação.</span>
       </label>
+
+      <p class="erro-envio" id="erro-envio" role="alert" hidden></p>
 
       <button type="submit">Enviar mensagem</button>
     </form>
