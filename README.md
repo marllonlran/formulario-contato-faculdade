@@ -1,8 +1,10 @@
 # Fale conosco — Faculdade Horizonte
 
-Página de contato de uma faculdade fictícia, desenvolvida com **HTML, CSS e JavaScript puros** (sem frameworks). O projeto começou como um exercício de Frontend para praticar marcação semântica, estilização responsiva e interatividade básica.
+Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e JavaScript puros** (sem frameworks) e Backend em **Java com Spring Boot e MySQL**. O projeto começou como um exercício de Frontend para praticar marcação semântica, estilização responsiva e interatividade básica.
 
 🔗 **Demonstração:** https://marllonlran.github.io/formulario-contato-faculdade/
+
+> O GitHub Pages publica o Frontend; a API e o MySQL ficam hospedados no Railway.
 
 ## Funcionalidades
 
@@ -13,6 +15,8 @@ Página de contato de uma faculdade fictícia, desenvolvida com **HTML, CSS e Ja
 - Contador de caracteres em tempo real no campo de mensagem
 - Máscara automática de telefone no formato brasileiro: `(00) 00000-0000`
 - Botão de envio muda para "Enviando…" para evitar envios duplicados
+- Mensagens salvas no MySQL por uma API REST, com validação também no servidor
+- Erro exibido na própria página quando o envio falha, sem perder o que foi digitado
 - Página de agradecimento que cumprimenta o usuário pelo nome
 - Layout responsivo (funciona bem em dispositivos móveis)
 - Modo escuro automático, que acompanha o tema do sistema
@@ -24,8 +28,12 @@ Página de contato de uma faculdade fictícia, desenvolvida com **HTML, CSS e Ja
 | --- | --- |
 | HTML5 | Estrutura semântica e validação do formulário |
 | CSS3 | Propriedades personalizadas, Grid, Flexbox, `clamp()`, media queries e pseudo-classes |
-| JavaScript | Tratamento de eventos, manipulação do DOM e `sessionStorage` |
+| JavaScript | Tratamento de eventos, manipulação do DOM, `fetch` e `sessionStorage` |
 | Google Fonts | Fraunces (títulos) e Inter (texto) |
+| Java 25 e Spring Boot 4.2 | API REST (Web MVC, Validation e Data JPA) |
+| MySQL | Banco de dados da aplicação |
+| H2, JUnit e MockMvc | Testes automatizados, com banco em memória |
+| Docker e Railway | Empacotamento e hospedagem do Backend |
 
 ## Estrutura do projeto
 
@@ -35,21 +43,134 @@ Página de contato de uma faculdade fictícia, desenvolvida com **HTML, CSS e Ja
 ├── obrigado.html     # Página exibida após o envio
 ├── css/
 │   └── styles.css    # Todos os estilos
-└── js/
-    └── main.js       # Contador de caracteres, máscara de telefone e envio do formulário
+├── js/
+│   └── main.js       # Contador, máscara de telefone, URL da API e envio
+└── backend/          # API em Spring Boot
+    └── src/
+        ├── main/java/br/com/horizonte/contato/
+        │   ├── config/      # CORS
+        │   ├── controller/  # Endpoints e tratamento de erros
+        │   ├── dto/         # Dados de entrada e saída da API
+        │   ├── model/       # Entidade Contato
+        │   └── repository/  # Acesso ao banco
+        └── test/            # Testes com H2
 ```
 
 ## Como executar
 
-Não é preciso instalar nada:
+### Requisitos
 
-1. Baixe ou clone o repositório
-   ```bash
-   git clone https://github.com/marllonlran/formulario-contato-faculdade.git
-   ```
-2. Abra o `index.html` no navegador
+- JDK 25
+- MySQL 8.4 (o Maven não precisa ser instalado: o projeto usa o Maven Wrapper)
+- Um servidor local para o Frontend, como a extensão **Live Server** do VS Code
 
-> Dica: no VS Code, a extensão **Live Server** recarrega a página automaticamente a cada alteração.
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/marllonlran/formulario-contato-faculdade.git
+```
+
+### 2. Criar o banco
+
+No MySQL, conectado como `root`, crie o banco e um usuário só para a aplicação, trocando a senha do exemplo:
+
+```sql
+CREATE DATABASE contato_faculdade CHARACTER SET utf8mb4;
+CREATE USER 'contato_app'@'localhost' IDENTIFIED BY 'troque-esta-senha';
+GRANT ALL PRIVILEGES ON contato_faculdade.* TO 'contato_app'@'localhost';
+```
+
+A tabela `contatos` é criada automaticamente quando o Backend sobe.
+
+### 3. Rodar o Backend
+
+No PowerShell:
+
+```powershell
+cd backend
+$env:DB_SENHA = "a-senha-que-você-criou"
+.\mvnw.cmd spring-boot:run
+```
+
+Para conferir, abra http://localhost:8080/api/ping.
+
+> `Access denied` no log indica que a `DB_SENHA` está errada ou não foi definida nesse terminal. `Communications link failure` indica que o MySQL não está rodando.
+
+### 4. Abrir o Frontend
+
+Abra o `index.html` com o **Live Server** (porta 5500). Abrir o arquivo com dois cliques não funciona para o envio, porque o CORS só libera os endereços configurados.
+
+### Testes
+
+Os testes usam H2 em memória, então não precisam do MySQL nem de variáveis de ambiente:
+
+```powershell
+cd backend
+.\mvnw.cmd test
+```
+
+## Variáveis de ambiente
+
+| Variável | Obrigatória | Valor padrão |
+| --- | --- | --- |
+| `DB_SENHA` | Sim | — |
+| `DB_USUARIO` | Não | `contato_app` |
+| `DB_URL` | Não | `jdbc:mysql://localhost:3306/contato_faculdade` |
+| `CORS_ORIGENS` | Não | `http://localhost:5500,http://127.0.0.1:5500,https://marllonlran.github.io` |
+
+No Frontend, o endereço da API publicada fica na constante `URL_API_PRODUCAO`, no início de `js/main.js`. Em `localhost`, o formulário usa sempre `http://localhost:8080`.
+
+A porta da API também pode ser trocada pela variável `PORT` (padrão `8080`).
+
+### Publicar uma nova versão da API
+
+Com a CLI do Railway instalada e conectada ao projeto:
+
+```powershell
+cd backend
+railway up . --path-as-root --service api
+```
+
+## Endpoints
+
+| Método | Rota | Descrição | Respostas |
+| --- | --- | --- | --- |
+| `GET` | `/api/ping` | Verifica se a API está no ar | `200` |
+| `POST` | `/api/contatos` | Valida e salva um contato | `201` ou `400` |
+
+Exemplo de corpo para `POST /api/contatos` (só `telefone` é opcional):
+
+```json
+{
+  "nome": "Ana",
+  "sobrenome": "Silva",
+  "email": "ana@exemplo.com",
+  "telefone": "(83) 98888-7777",
+  "perfil": "current-student",
+  "setor": "registrar",
+  "assunto": "Histórico escolar",
+  "mensagem": "Gostaria de solicitar meu histórico escolar.",
+  "consentimento": true
+}
+```
+
+- `perfil`: `prospective-student`, `current-student`, `parent-guardian` ou `alumnus`
+- `setor`: `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` ou `other`
+
+Resposta `201`:
+
+```json
+{ "id": 1, "mensagem": "Contato salvo com sucesso." }
+```
+
+Resposta `400`:
+
+```json
+{
+  "mensagem": "Confira os campos do formulário.",
+  "erros": { "email": "Informe um e-mail válido." }
+}
+```
 
 ## O que aprendi
 
@@ -79,13 +200,14 @@ Não é preciso instalar nada:
 - Selecionei elementos com `getElementById` e `form.elements` e tratei as ações do usuário com `addEventListener`.
 - Criei um **contador de caracteres** atualizado no evento `input`.
 - Criei uma **máscara de telefone** usando uma expressão regular (`/\D/g`) para manter apenas os dígitos antes de formatá-los.
-- No envio, chamei `event.preventDefault()`, desativei o botão, salvei o nome no `sessionStorage` e redirecionei para a página definida no `action` do formulário.
+- No envio, uso `event.preventDefault()`, desativo o botão e mando os dados para a API com `fetch`. Só depois de o contato ser salvo o nome vai para o `sessionStorage` e a página redireciona para o `action` do formulário.
 - Usei `try/catch` para que a página continue funcionando mesmo se o navegador bloquear o armazenamento.
 - Aprendi a usar **um único arquivo JS em duas páginas**, verificando se cada elemento existe antes de usá-lo.
 
 ## Próximos passos
 
-- [ ] Enviar os dados para um Backend real em Java (ex.: uma API REST com Spring Boot) ou um serviço de formulários (ex.: Formspree)
+- [x] Enviar os dados para um Backend em Java com Spring Boot e MySQL
+- [x] Hospedar o Backend para que o envio funcione no site publicado
 - [x] Adicionar modo escuro com `prefers-color-scheme`
 - [x] Vincular as mensagens de erro aos campos com `aria-describedby`
 - [x] Colocar o grupo de chips em um `<fieldset>` próprio
