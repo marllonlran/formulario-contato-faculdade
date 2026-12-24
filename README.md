@@ -159,16 +159,16 @@ Exemplo de corpo para `POST /api/contatos` (só `telefone` é opcional):
   "sobrenome": "Silva",
   "email": "ana@exemplo.com",
   "telefone": "(83) 98888-7777",
-  "perfil": "current-student",
-  "setor": "registrar",
+  "perfil": "aluno-matriculado",
+  "setor": "secretaria",
   "assunto": "Histórico escolar",
   "mensagem": "Gostaria de solicitar meu histórico escolar.",
   "consentimento": true
 }
 ```
 
-- `perfil`: `prospective-student`, `current-student`, `parent-guardian` ou `alumnus`
-- `setor`: `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` ou `other`
+- `perfil`: `futuro-aluno`, `aluno-matriculado`, `responsavel` ou `ex-aluno`
+- `setor`: `admissao`, `mensalidades`, `secretaria`, `estagios-carreiras`, `suporte-ti` ou `outro`
 
 Resposta `201`:
 

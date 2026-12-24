@@ -1,19 +1,19 @@
 const URL_CONTATOS = "/api/admin/contatos";
 
 const SETORES = {
-    "admissions": "Admissão e matrícula",
-    "tuition": "Mensalidades e bolsas",
-    "registrar": "Secretaria acadêmica",
-    "internships-careers": "Estágios e carreiras",
-    "it-support": "Suporte de TI",
-    "other": "Outro",
+    "admissao": "Admissão e matrícula",
+    "mensalidades": "Mensalidades e bolsas",
+    "secretaria": "Secretaria acadêmica",
+    "estagios-carreiras": "Estágios e carreiras",
+    "suporte-ti": "Suporte de TI",
+    "outro": "Outro",
 };
 
 const PERFIS = {
-    "prospective-student": "Futuro aluno",
-    "current-student": "Aluno matriculado",
-    "parent-guardian": "Pai, mãe ou responsável",
-    "alumnus": "Ex-aluno",
+    "futuro-aluno": "Futuro aluno",
+    "aluno-matriculado": "Aluno matriculado",
+    "responsavel": "Pai, mãe ou responsável",
+    "ex-aluno": "Ex-aluno",
 };
 
 const formatoData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });

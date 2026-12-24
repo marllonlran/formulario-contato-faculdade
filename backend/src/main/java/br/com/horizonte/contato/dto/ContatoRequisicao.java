@@ -27,11 +27,11 @@ public record ContatoRequisicao(
         String telefone,
 
         @NotNull(message = "Selecione um perfil.")
-        @Pattern(regexp = "prospective-student|current-student|parent-guardian|alumnus", message = "Selecione um perfil válido.")
+        @Pattern(regexp = "futuro-aluno|aluno-matriculado|responsavel|ex-aluno", message = "Selecione um perfil válido.")
         String perfil,
 
         @NotNull(message = "Selecione um setor.")
-        @Pattern(regexp = "admissions|tuition|registrar|internships-careers|it-support|other", message = "Selecione um setor válido.")
+        @Pattern(regexp = "admissao|mensalidades|secretaria|estagios-carreiras|suporte-ti|outro", message = "Selecione um setor válido.")
         String setor,
 
         @NotBlank(message = "Informe o assunto.")

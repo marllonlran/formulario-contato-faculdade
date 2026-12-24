@@ -30,8 +30,8 @@ class ContatoControllerTests {
               "sobrenome": "Conceição",
               "email": "ana@exemplo.com",
               "telefone": "(83) 98888-7777",
-              "perfil": "current-student",
-              "setor": "registrar",
+              "perfil": "aluno-matriculado",
+              "setor": "secretaria",
               "assunto": "Histórico escolar",
               "mensagem": "Gostaria de solicitar meu histórico escolar.",
               "consentimento": true
@@ -69,8 +69,8 @@ class ContatoControllerTests {
         assertThat(salvo.getSobrenome()).isEqualTo("Conceição");
         assertThat(salvo.getEmail()).isEqualTo("ana@exemplo.com");
         assertThat(salvo.getTelefone()).isEqualTo("(83) 98888-7777");
-        assertThat(salvo.getPerfil()).isEqualTo("current-student");
-        assertThat(salvo.getSetor()).isEqualTo("registrar");
+        assertThat(salvo.getPerfil()).isEqualTo("aluno-matriculado");
+        assertThat(salvo.getSetor()).isEqualTo("secretaria");
         assertThat(salvo.getAssunto()).isEqualTo("Histórico escolar");
         assertThat(salvo.getMensagem()).isEqualTo("Gostaria de solicitar meu histórico escolar.");
         assertThat(salvo.isConsentimento()).isTrue();
@@ -90,7 +90,7 @@ class ContatoControllerTests {
                 .replace("\"Ana\"", "\"  \"")
                 .replace("ana@exemplo.com", "email-errado")
                 .replace("(83) 98888-7777", "123")
-                .replace("registrar", "inexistente")
+                .replace("secretaria", "inexistente")
                 .replace("Gostaria de solicitar meu histórico escolar.", "Curta")
                 .replace("true", "false");
 

@@ -172,7 +172,7 @@ class AdminTests {
     }
 
     private static Contato contato(String nome) {
-        return new Contato(nome, "Silva", "ana@exemplo.com", null, "alumnus", "other", "Assunto",
+        return new Contato(nome, "Silva", "ana@exemplo.com", null, "ex-aluno", "outro", "Assunto",
                 "Uma mensagem com mais de vinte caracteres.", true);
     }
 }
