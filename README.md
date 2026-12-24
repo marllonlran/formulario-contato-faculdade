@@ -126,14 +126,9 @@ cd backend
 
 In the Frontend, the address of the published API is set in the `PRODUCTION_API_URL` constant at the top of `js/main.js`. On `localhost`, the form always uses `http://localhost:8080`.
 
-### Deploying a new version of the API
+### Deployment
 
-With the Railway CLI installed and linked to the project:
-
-```powershell
-cd backend
-railway up . --path-as-root --service api
-```
+Every push to `main` is deployed automatically: GitHub Pages publishes the Frontend, and Railway builds the API from the `backend` folder using its `Dockerfile`.
 
 ## Admin page
 
