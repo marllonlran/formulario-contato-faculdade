@@ -1,29 +1,29 @@
-const MENSAGENS_DE_ERRO = {
-    401: "Usuário ou senha incorretos.",
-    403: "A página expirou. Recarregue e tente de novo.",
-    429: "Muitas tentativas. Aguarde 15 minutos e tente de novo.",
+const ERROR_MESSAGES = {
+    401: "Incorrect username or password.",
+    403: "The page has expired. Reload it and try again.",
+    429: "Too many attempts. Wait 15 minutes and try again.",
 };
 
-const formulario = document.getElementById("formulario-login");
-const botao = formulario.querySelector("button");
+const form = document.getElementById("login-form");
+const button = form.querySelector("button");
 
-formulario.addEventListener("submit", async (evento) => {
-    evento.preventDefault();
-    mostrarErro("");
-    botao.disabled = true;
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    showError("");
+    button.disabled = true;
 
     try {
-        const resposta = await requisitar("/admin/login", "POST", new URLSearchParams(new FormData(formulario)));
+        const response = await sendRequest("/admin/login", "POST", new URLSearchParams(new FormData(form)));
 
-        if (resposta.ok) {
+        if (response.ok) {
             window.location.replace("/admin");
             return;
         }
 
-        mostrarErro(MENSAGENS_DE_ERRO[resposta.status] ?? "Não foi possível entrar. Tente de novo.");
+        showError(ERROR_MESSAGES[response.status] ?? "Couldn't log in. Try again.");
     } catch {
-        mostrarErro("Sem conexão com o servidor.");
+        showError("No connection to the server.");
     }
 
-    botao.disabled = false;
+    button.disabled = false;
 });

@@ -1,4 +1,4 @@
-package br.com.horizonte.contato.config;
+package br.com.horizonte.contact.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
@@ -8,16 +8,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
-    private final String[] origens;
+    private final String[] origins;
 
-    public CorsConfig(@Value("${app.cors.origens}") String[] origens) {
-        this.origens = origens;
+    public CorsConfig(@Value("${app.cors.origins}") String[] origins) {
+        this.origins = origins;
     }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/contatos")
-                .allowedOrigins(origens)
+        registry.addMapping("/api/contacts")
+                .allowedOrigins(origins)
                 .allowedMethods("POST");
     }
 }

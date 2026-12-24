@@ -7,20 +7,7 @@ const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_URL = IS_LOCAL ? LOCAL_API_URL : PRODUCTION_API_URL;
 
 const GENERIC_ERROR = "We couldn't send your message. Please try again in a few minutes.";
-const VALIDATION_ERROR = "Please check the form fields and try again.";
 const STORAGE_KEY = "contact-name";
-
-// Field names expected by the API
-const API_FIELDS = {
-    firstName: "nome",
-    lastName: "sobrenome",
-    email: "email",
-    phone: "telefone",
-    role: "perfil",
-    department: "setor",
-    subject: "assunto",
-    message: "mensagem",
-};
 
 function formatPhone(value) {
     const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -57,13 +44,13 @@ function retrieveName() {
 }
 
 function readContact(form) {
-    const contact = {};
+    const contact = Object.fromEntries(new FormData(form));
 
-    for (const [field, apiField] of Object.entries(API_FIELDS)) {
-        contact[apiField] = form.elements[field].value.trim();
+    for (const field in contact) {
+        contact[field] = contact[field].trim();
     }
 
-    contact.consentimento = form.elements["consent"].checked;
+    contact.consent = form.elements["consent"].checked;
     return contact;
 }
 
@@ -74,7 +61,7 @@ async function sendContact(contact) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/api/contatos`, {
+        const response = await fetch(`${API_URL}/api/contacts`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(contact),
@@ -84,7 +71,12 @@ async function sendContact(contact) {
             return null;
         }
 
-        return response.status === 400 ? VALIDATION_ERROR : GENERIC_ERROR;
+        if (response.status === 400) {
+            const { message, errors } = await response.json();
+            return [message, ...Object.values(errors)].join(" ");
+        }
+
+        return GENERIC_ERROR;
     } catch {
         return GENERIC_ERROR;
     }

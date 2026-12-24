@@ -48,7 +48,7 @@ Contact page for a fictional college, with a Frontend in **plain HTML, CSS and J
 │   └── main.js       # Counter, phone mask, API address and submission
 └── backend/          # Spring Boot API
     └── src/
-        ├── main/java/br/com/horizonte/contato/
+        ├── main/java/br/com/horizonte/contact/
         │   ├── config/      # CORS, login and security
         │   ├── controller/  # Endpoints and error handling
         │   ├── dto/         # API input and output data
@@ -77,12 +77,12 @@ git clone https://github.com/marllonlran/college-contact-form.git
 In MySQL, connected as `root`, create the database and a dedicated user for the application, replacing the sample password:
 
 ```sql
-CREATE DATABASE contato_faculdade CHARACTER SET utf8mb4;
-CREATE USER 'contato_app'@'localhost' IDENTIFIED BY 'change-this-password';
-GRANT ALL PRIVILEGES ON contato_faculdade.* TO 'contato_app'@'localhost';
+CREATE DATABASE college_contact CHARACTER SET utf8mb4;
+CREATE USER 'contact_app'@'localhost' IDENTIFIED BY 'change-this-password';
+GRANT ALL PRIVILEGES ON college_contact.* TO 'contact_app'@'localhost';
 ```
 
-The `contatos` table is created automatically when the Backend starts.
+The `contacts` table is created automatically when the Backend starts.
 
 ### 3. Run the Backend
 
@@ -90,14 +90,14 @@ In PowerShell:
 
 ```powershell
 cd backend
-$env:DB_SENHA = "the-password-you-created"
-$env:ADMIN_SENHA = "another-password-with-12-or-more-characters"
+$env:DB_PASSWORD = "the-password-you-created"
+$env:ADMIN_PASSWORD = "another-password-with-12-or-more-characters"
 .\mvnw.cmd spring-boot:run
 ```
 
 To check that it is running, open http://localhost:8080/api/ping.
 
-> `Access denied` in the log means that `DB_SENHA` is wrong or was not set in that terminal. `Communications link failure` means that MySQL is not running.
+> `Access denied` in the log means that `DB_PASSWORD` is wrong or was not set in that terminal. `Communications link failure` means that MySQL is not running.
 
 ### 4. Open the Frontend
 
@@ -116,12 +116,12 @@ cd backend
 
 | Variable | Description | Required | Default value |
 | --- | --- | --- | --- |
-| `DB_SENHA` | Database password | Yes | — |
-| `ADMIN_SENHA` | Admin password (at least 12 characters) | Yes | — |
-| `ADMIN_USUARIO` | Admin username | No | `admin` |
-| `DB_USUARIO` | Database username | No | `contato_app` |
-| `DB_URL` | Database address | No | `jdbc:mysql://localhost:3306/contato_faculdade` |
-| `CORS_ORIGENS` | Allowed origins | No | `http://localhost:5500,http://127.0.0.1:5500,https://marllonlran.github.io` |
+| `DB_PASSWORD` | Database password | Yes | — |
+| `ADMIN_PASSWORD` | Admin password (at least 12 characters) | Yes | — |
+| `ADMIN_USERNAME` | Admin username | No | `admin` |
+| `DB_USERNAME` | Database username | No | `contact_app` |
+| `DB_URL` | Database address | No | `jdbc:mysql://localhost:3306/college_contact` |
+| `CORS_ORIGINS` | Allowed origins | No | `http://localhost:5500,http://127.0.0.1:5500,https://marllonlran.github.io` |
 | `PORT` | API port | No | `8080` |
 
 In the Frontend, the address of the published API is set in the `PRODUCTION_API_URL` constant at the top of `js/main.js`. On `localhost`, the form always uses `http://localhost:8080`.
@@ -149,33 +149,46 @@ At `/admin`, on the Backend address, the administrator can read, reply to, mark 
 | Method | Route | Description | Responses |
 | --- | --- | --- | --- |
 | `GET` | `/api/ping` | Checks whether the API is up | `200` |
-| `POST` | `/api/contatos` | Validates and saves a contact | `201` or `400` |
-| `GET` | `/api/admin/contatos` | Lists contacts 🔒 | `200` or `401` |
-| `PATCH` | `/api/admin/contatos/{id}` | Marks as read or unread 🔒 | `200`, `400`, `401`, `403` or `404` |
-| `DELETE` | `/api/admin/contatos/{id}` | Deletes a contact 🔒 | `204`, `401`, `403` or `404` |
+| `POST` | `/api/contacts` | Validates and saves a contact | `201` or `400` |
+| `GET` | `/api/admin/contacts` | Lists contacts 🔒 | `200` or `401` |
+| `PATCH` | `/api/admin/contacts/{id}` | Marks as read or unread 🔒 | `200`, `400`, `401`, `403` or `404` |
+| `DELETE` | `/api/admin/contacts/{id}` | Deletes a contact 🔒 | `204`, `401`, `403` or `404` |
 
 🔒 Requires admin login.
 
-Sample body for `POST /api/contatos` (only `telefone`, the phone number, is optional):
+Sample body for `POST /api/contacts` (only `phone` is optional):
 
 ```json
 {
-  "nome": "Ana",
-  "sobrenome": "Silva",
+  "firstName": "Ana",
+  "lastName": "Silva",
   "email": "ana@example.com",
-  "telefone": "(83) 98888-7777",
-  "perfil": "current-student",
-  "setor": "registrar",
-  "assunto": "Academic transcript",
-  "mensagem": "I would like to request my academic transcript.",
-  "consentimento": true
+  "phone": "(83) 98888-7777",
+  "role": "current-student",
+  "department": "registrar",
+  "subject": "Academic transcript",
+  "message": "I would like to request my academic transcript.",
+  "consent": true
 }
 ```
 
-- `perfil` (role): `prospective-student`, `current-student`, `parent-guardian` or `alumnus`
-- `setor` (department): `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` or `other`
+- `role`: `prospective-student`, `current-student`, `parent-guardian` or `alumnus`
+- `department`: `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` or `other`
 
-A `201` response returns the `id` of the saved contact. A `400` response returns `erros`, an object with one message for each invalid field.
+`201` response:
+
+```json
+{ "id": 1, "message": "Contact saved successfully." }
+```
+
+`400` response:
+
+```json
+{
+  "message": "Please check the form fields.",
+  "errors": { "email": "Please enter a valid email address." }
+}
+```
 
 ## What I learned
 

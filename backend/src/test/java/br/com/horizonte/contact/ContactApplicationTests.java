@@ -1,10 +1,10 @@
-package br.com.horizonte.contato;
+package br.com.horizonte.contact;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ContatoApplicationTests {
+class ContactApplicationTests {
 
 	@Test
 	void contextLoads() {
