@@ -1,237 +1,223 @@
-# Fale conosco — Faculdade Horizonte
+# Contact Us — Faculdade Horizonte
 
-Página de contato de uma faculdade fictícia, com Frontend em **HTML, CSS e JavaScript puros** (sem frameworks) e Backend em **Java com Spring Boot e MySQL**. O projeto começou como um exercício de Frontend para praticar marcação semântica, estilização responsiva e interatividade básica.
+Contact page for a fictional college, with a Frontend in **plain HTML, CSS and JavaScript** (no frameworks) and a Backend in **Java with Spring Boot and MySQL**. The project started as a Frontend exercise to practice semantic markup, responsive styling and basic interactivity.
 
-🔗 **Demonstração:** https://marllonlran.github.io/formulario-contato-faculdade/
+🔗 **Live demo:** https://marllonlran.github.io/college-contact-form/
 
-> O GitHub Pages publica o Frontend; a API e o MySQL ficam hospedados no Railway.
+> GitHub Pages serves the Frontend; the API and MySQL are hosted on Railway.
 
-## Funcionalidades
+## Features
 
-- Formulário dividido em duas seções: **Sobre você** e **Sua mensagem**
-- Validação nativa do navegador (campos obrigatórios, formato de e-mail e tamanho mínimo)
-- Mensagens de erro exibidas somente depois que o usuário interage com o campo, vinculadas a ele por `aria-describedby` para leitores de tela
-- Seletor de perfil estilizado como "chips" (Futuro aluno, Aluno matriculado etc.)
-- Contador de caracteres em tempo real no campo de mensagem
-- Máscara automática de telefone no formato brasileiro: `(00) 00000-0000`
-- Botão de envio muda para "Enviando…" para evitar envios duplicados
-- Mensagens salvas no MySQL por uma API REST, com validação também no servidor
-- Erro exibido na própria página quando o envio falha, sem perder o que foi digitado
-- Página de administração com login para ler e gerenciar as mensagens
-- Página de agradecimento que cumprimenta o usuário pelo nome
-- Layout responsivo (funciona bem em dispositivos móveis)
-- Modo escuro automático, que acompanha o tema do sistema
-- Respeita a configuração de acessibilidade "reduzir movimento"
+- Form split into two sections: **About you** and **Your message**
+- Native browser validation (required fields, email format and minimum length)
+- Error messages shown only after the user interacts with a field, linked to it through `aria-describedby` for screen readers
+- Role selector styled as chips (Prospective student, Current student and so on)
+- Real-time character counter on the message field
+- Automatic phone mask in the Brazilian format: `(00) 00000-0000`
+- Submit button changes to "Sending…" to prevent duplicate submissions
+- Messages stored in MySQL through a REST API, with server-side validation as well
+- Submission errors shown on the page itself, without losing what was typed
+- Admin page with login to read and manage messages
+- Thank-you page that greets the user by name
+- Responsive layout that works well on mobile devices
+- Automatic dark mode that follows the system theme
+- Respects the "reduce motion" accessibility setting
 
-## Tecnologias
+## Technologies
 
-| Tecnologia | Uso |
+| Technology | Usage |
 | --- | --- |
-| HTML5 | Estrutura semântica e validação do formulário |
-| CSS3 | Propriedades personalizadas, Grid, Flexbox, `clamp()`, media queries e pseudo-classes |
-| JavaScript | Tratamento de eventos, manipulação do DOM, `fetch` e `sessionStorage` |
-| Google Fonts | Fraunces (títulos) e Inter (texto) |
-| Java 25 e Spring Boot 4.2 | API REST (Web MVC, Validation, Data JPA e Security) |
-| MySQL | Banco de dados da aplicação |
-| H2, JUnit e MockMvc | Testes automatizados, com banco em memória |
-| Docker e Railway | Empacotamento e hospedagem do Backend |
+| HTML5 | Semantic structure and form validation |
+| CSS3 | Custom properties, Grid, Flexbox, `clamp()`, media queries and pseudo-classes |
+| JavaScript | Event handling, DOM manipulation, `fetch` and `sessionStorage` |
+| Google Fonts | Fraunces (headings) and Inter (body text) |
+| Java 25 and Spring Boot 4.2 | REST API (Web MVC, Validation, Data JPA and Security) |
+| MySQL | Application database |
+| H2, JUnit and MockMvc | Automated tests with an in-memory database |
+| Docker and Railway | Backend packaging and hosting |
 
-## Estrutura do projeto
+## Project structure
 
 ```
 .
-├── index.html        # Página do formulário de contato
-├── obrigado.html     # Página exibida após o envio
+├── index.html        # Contact form page
+├── thank-you.html    # Page shown after submission
 ├── css/
-│   └── styles.css    # Todos os estilos
+│   └── styles.css    # All styles
 ├── js/
-│   └── main.js       # Contador, máscara de telefone, URL da API e envio
-└── backend/          # API em Spring Boot
+│   └── main.js       # Counter, phone mask, API address and submission
+└── backend/          # Spring Boot API
     └── src/
         ├── main/java/br/com/horizonte/contato/
-        │   ├── config/      # CORS, login e segurança
-        │   ├── controller/  # Endpoints e tratamento de erros
-        │   ├── dto/         # Dados de entrada e saída da API
-        │   ├── model/       # Entidade Contato
-        │   └── repository/  # Acesso ao banco
-        ├── main/resources/static/admin/  # Telas da administração
-        └── test/            # Testes com H2
+        │   ├── config/      # CORS, login and security
+        │   ├── controller/  # Endpoints and error handling
+        │   ├── dto/         # API input and output data
+        │   ├── model/       # Contact entity
+        │   └── repository/  # Database access
+        ├── main/resources/static/admin/  # Admin screens
+        └── test/            # Tests with H2
 ```
 
-## Como executar
+## Getting started
 
-### Requisitos
+### Requirements
 
 - JDK 25
-- MySQL 8.4 (o Maven não precisa ser instalado: o projeto usa o Maven Wrapper)
-- Um servidor local para o Frontend, como a extensão **Live Server** do VS Code
+- MySQL 8.4 (no need to install Maven: the project uses the Maven Wrapper)
+- A local server for the Frontend, such as the **Live Server** extension for VS Code
 
-### 1. Clonar o repositório
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/marllonlran/formulario-contato-faculdade.git
+git clone https://github.com/marllonlran/college-contact-form.git
 ```
 
-### 2. Criar o banco
+### 2. Create the database
 
-No MySQL, conectado como `root`, crie o banco e um usuário só para a aplicação, trocando a senha do exemplo:
+In MySQL, connected as `root`, create the database and a dedicated user for the application, replacing the sample password:
 
 ```sql
 CREATE DATABASE contato_faculdade CHARACTER SET utf8mb4;
-CREATE USER 'contato_app'@'localhost' IDENTIFIED BY 'troque-esta-senha';
+CREATE USER 'contato_app'@'localhost' IDENTIFIED BY 'change-this-password';
 GRANT ALL PRIVILEGES ON contato_faculdade.* TO 'contato_app'@'localhost';
 ```
 
-A tabela `contatos` é criada automaticamente quando o Backend sobe.
+The `contatos` table is created automatically when the Backend starts.
 
-### 3. Rodar o Backend
+### 3. Run the Backend
 
-No PowerShell:
+In PowerShell:
 
 ```powershell
 cd backend
-$env:DB_SENHA = "a-senha-que-você-criou"
-$env:ADMIN_SENHA = "outra-senha-com-12-caracteres-ou-mais"
+$env:DB_SENHA = "the-password-you-created"
+$env:ADMIN_SENHA = "another-password-with-12-or-more-characters"
 .\mvnw.cmd spring-boot:run
 ```
 
-Para conferir, abra http://localhost:8080/api/ping.
+To check that it is running, open http://localhost:8080/api/ping.
 
-> `Access denied` no log indica que a `DB_SENHA` está errada ou não foi definida nesse terminal. `Communications link failure` indica que o MySQL não está rodando.
+> `Access denied` in the log means that `DB_SENHA` is wrong or was not set in that terminal. `Communications link failure` means that MySQL is not running.
 
-### 4. Abrir o Frontend
+### 4. Open the Frontend
 
-Abra o `index.html` com o **Live Server** (porta 5500). Abrir o arquivo com dois cliques não funciona para o envio, porque o CORS só libera os endereços configurados.
+Open `index.html` with **Live Server** (port 5500). Double-clicking the file won't work for submissions, because CORS only allows the configured addresses.
 
-### Testes
+### Tests
 
-Os testes usam H2 em memória, então não precisam do MySQL nem de variáveis de ambiente:
+The tests use in-memory H2, so they need neither MySQL nor environment variables:
 
 ```powershell
 cd backend
 .\mvnw.cmd test
 ```
 
-## Variáveis de ambiente
+## Environment variables
 
-| Variável | Obrigatória | Valor padrão |
-| --- | --- | --- |
-| `DB_SENHA` | Sim | — |
-| `ADMIN_SENHA` | Sim (mínimo de 12 caracteres) | — |
-| `ADMIN_USUARIO` | Não | `admin` |
-| `DB_USUARIO` | Não | `contato_app` |
-| `DB_URL` | Não | `jdbc:mysql://localhost:3306/contato_faculdade` |
-| `CORS_ORIGENS` | Não | `http://localhost:5500,http://127.0.0.1:5500,https://marllonlran.github.io` |
+| Variable | Description | Required | Default value |
+| --- | --- | --- | --- |
+| `DB_SENHA` | Database password | Yes | — |
+| `ADMIN_SENHA` | Admin password (at least 12 characters) | Yes | — |
+| `ADMIN_USUARIO` | Admin username | No | `admin` |
+| `DB_USUARIO` | Database username | No | `contato_app` |
+| `DB_URL` | Database address | No | `jdbc:mysql://localhost:3306/contato_faculdade` |
+| `CORS_ORIGENS` | Allowed origins | No | `http://localhost:5500,http://127.0.0.1:5500,https://marllonlran.github.io` |
+| `PORT` | API port | No | `8080` |
 
-No Frontend, o endereço da API publicada fica na constante `URL_API_PRODUCAO`, no início de `js/main.js`. Em `localhost`, o formulário usa sempre `http://localhost:8080`.
+In the Frontend, the address of the published API is set in the `PRODUCTION_API_URL` constant at the top of `js/main.js`. On `localhost`, the form always uses `http://localhost:8080`.
 
-A porta da API também pode ser trocada pela variável `PORT` (padrão `8080`).
+### Deploying a new version of the API
 
-### Publicar uma nova versão da API
-
-Com a CLI do Railway instalada e conectada ao projeto:
+With the Railway CLI installed and linked to the project:
 
 ```powershell
 cd backend
 railway up . --path-as-root --service api
 ```
 
-## Página de administração
+## Admin page
 
-Em `/admin`, no endereço do Backend, o administrador lê, responde, marca como lidas e exclui as mensagens.
+At `/admin`, on the Backend address, the administrator can read, reply to, mark as read and delete messages.
 
-- Login com Spring Security e senha definida só por variável de ambiente
-- Bloqueio de 15 minutos após 5 senhas erradas do mesmo endereço
-- Proteção contra CSRF e política de conteúdo (CSP) contra scripts injetados
-- CORS liberado apenas para o envio do formulário; rotas não previstas são negadas
+- Login with Spring Security and a password set only through an environment variable
+- 15-minute lockout after 5 wrong passwords from the same address
+- CSRF protection and a Content Security Policy (CSP) against injected scripts
+- CORS allowed only for form submissions; unknown routes are denied
 
 ## Endpoints
 
-| Método | Rota | Descrição | Respostas |
+| Method | Route | Description | Responses |
 | --- | --- | --- | --- |
-| `GET` | `/api/ping` | Verifica se a API está no ar | `200` |
-| `POST` | `/api/contatos` | Valida e salva um contato | `201` ou `400` |
-| `GET` | `/api/admin/contatos` | Lista os contatos 🔒 | `200` ou `401` |
-| `PATCH` | `/api/admin/contatos/{id}` | Marca como lida ou não lida 🔒 | `200`, `400`, `401`, `403` ou `404` |
-| `DELETE` | `/api/admin/contatos/{id}` | Exclui um contato 🔒 | `204`, `401`, `403` ou `404` |
+| `GET` | `/api/ping` | Checks whether the API is up | `200` |
+| `POST` | `/api/contatos` | Validates and saves a contact | `201` or `400` |
+| `GET` | `/api/admin/contatos` | Lists contacts 🔒 | `200` or `401` |
+| `PATCH` | `/api/admin/contatos/{id}` | Marks as read or unread 🔒 | `200`, `400`, `401`, `403` or `404` |
+| `DELETE` | `/api/admin/contatos/{id}` | Deletes a contact 🔒 | `204`, `401`, `403` or `404` |
 
-🔒 Exige login de administrador.
+🔒 Requires admin login.
 
-Exemplo de corpo para `POST /api/contatos` (só `telefone` é opcional):
+Sample body for `POST /api/contatos` (only `telefone`, the phone number, is optional):
 
 ```json
 {
   "nome": "Ana",
   "sobrenome": "Silva",
-  "email": "ana@exemplo.com",
+  "email": "ana@example.com",
   "telefone": "(83) 98888-7777",
   "perfil": "current-student",
   "setor": "registrar",
-  "assunto": "Histórico escolar",
-  "mensagem": "Gostaria de solicitar meu histórico escolar.",
+  "assunto": "Academic transcript",
+  "mensagem": "I would like to request my academic transcript.",
   "consentimento": true
 }
 ```
 
-- `perfil`: `prospective-student`, `current-student`, `parent-guardian` ou `alumnus`
-- `setor`: `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` ou `other`
+- `perfil` (role): `prospective-student`, `current-student`, `parent-guardian` or `alumnus`
+- `setor` (department): `admissions`, `tuition`, `registrar`, `internships-careers`, `it-support` or `other`
 
-Resposta `201`:
+A `201` response returns the `id` of the saved contact. A `400` response returns `erros`, an object with one message for each invalid field.
 
-```json
-{ "id": 1, "mensagem": "Contato salvo com sucesso." }
-```
-
-Resposta `400`:
-
-```json
-{
-  "mensagem": "Confira os campos do formulário.",
-  "erros": { "email": "Informe um e-mail válido." }
-}
-```
-
-## O que aprendi
+## What I learned
 
 ### HTML
 
-- Estruturei o formulário com tags **semânticas**: `<main>`, `<form>`, `<fieldset>` e `<legend>` para agrupar campos relacionados.
-- Vinculei cada `<label>` ao seu campo com `for` e `id`, o que melhora a acessibilidade e permite clicar no rótulo para focar o campo.
-- Agrupei os chips de perfil em um `<fieldset>` próprio com `<legend>`, a forma nativa de rotular um grupo de botões de opção.
-- Vinculei cada mensagem de erro ao seu campo com `aria-describedby`, para que os leitores de tela a anunciem.
-- Usei os tipos de input corretos (`email`, `tel`, `radio`, `checkbox`) e atributos como `required`, `minlength`, `maxlength` e `autocomplete`, para que o próprio navegador valide os dados e ajude o usuário.
-- Entendi a diferença entre usar `<br>` para espaçamento e deixar o espaçamento a cargo do CSS.
+- I structured the form with **semantic** tags: `<main>`, `<form>`, `<fieldset>` and `<legend>` to group related fields.
+- I linked each `<label>` to its field with `for` and `id`, which improves accessibility and lets users click the label to focus the field.
+- I grouped the role chips in their own `<fieldset>` with a `<legend>`, the native way to label a group of radio buttons.
+- I linked each error message to its field with `aria-describedby`, so screen readers announce it.
+- I used the right input types (`email`, `tel`, `radio`, `checkbox`) and attributes such as `required`, `minlength`, `maxlength` and `autocomplete`, so the browser itself validates the data and helps the user.
+- I understood the difference between using `<br>` for spacing and leaving spacing to CSS.
 
 ### CSS
 
-- Organizei cores e tamanhos em **propriedades personalizadas** (`:root`), de modo que o tema pode ser alterado editando poucos valores.
-- Implementei o **modo escuro** com `prefers-color-scheme`, redefinindo apenas essas variáveis, e desativei as transições com `prefers-reduced-motion`.
-- Usei `:is()` para aplicar uma regra a vários seletores e `clamp()` para um título que se ajusta ao tamanho da tela.
-- Usei **Grid** para posicionar campos lado a lado e **Flexbox** para alinhar rótulos, chips e a caixa de seleção.
-- Deixei o layout **responsivo** com `@media`: no celular, os campos ficam em uma única coluna e o botão ocupa toda a largura.
-- Estilizei os estados de interação: `:hover`, `:focus-visible`, `:checked` e `:user-invalid`.
-- Transformei os botões de opção em chips ocultando visualmente o input e estilizando o `<span>` adjacente com o combinador `+`.
-- **Um bug que me ensinou muito:** esqueci um `;` e uma `}` em uma regra, e todo o CSS abaixo dela parou de funcionar. Aprendi a conferir se as chaves estão fechadas corretamente e a prestar atenção aos avisos do editor.
+- I organized colors and sizes in **custom properties** (`:root`), so the theme can be changed by editing a few values.
+- I implemented **dark mode** with `prefers-color-scheme`, redefining only those variables, and disabled transitions with `prefers-reduced-motion`.
+- I used `:is()` to apply one rule to several selectors and `clamp()` for a heading that adapts to the screen size.
+- I used **Grid** to place fields side by side and **Flexbox** to align labels, chips and the checkbox.
+- I made the layout **responsive** with `@media`: on mobile, fields stack in a single column and the button takes the full width.
+- I styled the interaction states: `:hover`, `:focus-visible`, `:checked` and `:user-invalid`.
+- I turned radio buttons into chips by visually hiding the input and styling the adjacent `<span>` with the `+` combinator.
+- **A bug that taught me a lot:** I forgot a `;` and a `}` in one rule, and all the CSS below it stopped working. I learned to check that braces are closed correctly and to pay attention to editor warnings.
 
 ### JavaScript
 
-- Dividi o script em funções pequenas e com nomes claros (`formatarTelefone`, `salvarNome`, `recuperarNome`, `configurarFormulario`, `configurarPaginaAgradecimento`), cada uma com uma única responsabilidade.
-- Selecionei elementos com `getElementById` e `form.elements` e tratei as ações do usuário com `addEventListener`.
-- Criei um **contador de caracteres** atualizado no evento `input`.
-- Criei uma **máscara de telefone** usando uma expressão regular (`/\D/g`) para manter apenas os dígitos antes de formatá-los.
-- No envio, uso `event.preventDefault()`, desativo o botão e mando os dados para a API com `fetch`. Só depois de o contato ser salvo o nome vai para o `sessionStorage` e a página redireciona para o `action` do formulário.
-- Usei `try/catch` para que a página continue funcionando mesmo se o navegador bloquear o armazenamento.
-- Aprendi a usar **um único arquivo JS em duas páginas**, verificando se cada elemento existe antes de usá-lo.
+- I split the script into small functions with clear names (`formatPhone`, `saveName`, `retrieveName`, `setUpForm`, `setUpThankYouPage`), each with a single responsibility.
+- I selected elements with `getElementById` and `form.elements` and handled user actions with `addEventListener`.
+- I created a **character counter** updated on the `input` event.
+- I created a **phone mask** using a regular expression (`/\D/g`) to keep only the digits before formatting them.
+- On submit, I call `event.preventDefault()`, disable the button and send the data to the API with `fetch`. Only after the contact is saved does the name go to `sessionStorage` and the page redirect to the form's `action`.
+- I used `try/catch` so the page keeps working even if the browser blocks storage.
+- I learned to use **a single JS file on two pages**, checking that each element exists before using it.
 
-## Próximos passos
+## Next steps
 
-- [x] Enviar os dados para um Backend em Java com Spring Boot e MySQL
-- [x] Hospedar o Backend para que o envio funcione no site publicado
-- [x] Adicionar modo escuro com `prefers-color-scheme`
-- [x] Vincular as mensagens de erro aos campos com `aria-describedby`
-- [x] Colocar o grupo de chips em um `<fieldset>` próprio
-- [ ] Adicionar um botão para alternar manualmente entre os temas claro e escuro
+- [x] Send the data to a Java Backend with Spring Boot and MySQL
+- [x] Host the Backend so submissions work on the published site
+- [x] Add dark mode with `prefers-color-scheme`
+- [x] Link error messages to fields with `aria-describedby`
+- [x] Put the chip group in its own `<fieldset>`
+- [ ] Add a button to switch manually between light and dark themes
 
-## Autor
+## Author
 
-Desenvolvido por **Marllon Lorran** — [LinkedIn](https://www.linkedin.com/in/marllonlran/) · [GitHub](https://github.com/marllonlran)
+Developed by **Marllon Lorran** — [LinkedIn](https://www.linkedin.com/in/marllonlran/) · [GitHub](https://github.com/marllonlran)
