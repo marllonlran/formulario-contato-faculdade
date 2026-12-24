@@ -1,13 +1,13 @@
-package br.com.horizonte.contact;
+package br.com.horizonte.contato;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ContactApplication {
+public class ContatoApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ContactApplication.class, args);
+		SpringApplication.run(ContatoApplication.class, args);
 	}
 
 }

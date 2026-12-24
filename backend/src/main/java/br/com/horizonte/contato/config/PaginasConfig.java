@@ -1,11 +1,11 @@
-package br.com.horizonte.contact.config;
+package br.com.horizonte.contato.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-public class PagesConfig implements WebMvcConfigurer {
+public class PaginasConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {

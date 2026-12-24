@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Faculdade Horizonte: admissions and enrollment, tuition and scholarships, registrar's office, internships and careers, and IT support.">
+  <meta name="description" content="Fale com a Faculdade Horizonte: admissão e matrícula, mensalidades e bolsas, secretaria acadêmica, estágios e carreiras e suporte de TI.">
   <meta name="color-scheme" content="light dark">
-  <title>Contact Us — Faculdade Horizonte</title>
+  <title>Fale conosco — Faculdade Horizonte</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -17,109 +17,109 @@
 </head>
 
 <body>
-  <main class="page">
-    <header class="intro">
-      <p class="badge">Faculdade Horizonte</p>
-      <h1>Contact us</h1>
-      <p>Have a question about admissions, tuition, or academic life? Send us a message and the right department will reply within two business days.</p>
+  <main class="pagina">
+    <header class="introducao">
+      <p class="selo">Faculdade Horizonte</p>
+      <h1>Fale conosco</h1>
+      <p>Tem alguma dúvida sobre admissão, mensalidades ou vida acadêmica? Envie uma mensagem e o setor responsável responderá em até dois dias úteis.</p>
     </header>
 
-    <form class="card" id="contact-form" action="thank-you.html" method="post">
+    <form class="cartao" id="formulario-contato" action="obrigado.html" method="post">
       <fieldset>
-        <legend>About you</legend>
+        <legend>Sobre você</legend>
 
-        <div class="row">
-          <div class="field">
-            <label for="firstName">First name</label>
-            <input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name"
-              aria-describedby="first-name-error" required>
-            <small class="error" id="first-name-error">Please enter your first name.</small>
+        <div class="linha">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" maxlength="100" autocomplete="given-name"
+              aria-describedby="erro-nome" required>
+            <small class="erro" id="erro-nome">Informe seu nome.</small>
           </div>
-          <div class="field">
-            <label for="lastName">Last name</label>
-            <input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name"
-              aria-describedby="last-name-error" required>
-            <small class="error" id="last-name-error">Please enter your last name.</small>
+          <div class="campo">
+            <label for="sobrenome">Sobrenome</label>
+            <input type="text" id="sobrenome" name="sobrenome" maxlength="100" autocomplete="family-name"
+              aria-describedby="erro-sobrenome" required>
+            <small class="erro" id="erro-sobrenome">Informe seu sobrenome.</small>
           </div>
         </div>
 
-        <div class="row">
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com"
-              aria-describedby="email-error" required>
-            <small class="error" id="email-error">Please enter a valid email address.</small>
+        <div class="linha">
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"
+              aria-describedby="erro-email" required>
+            <small class="erro" id="erro-email">Informe um e-mail válido.</small>
           </div>
-          <div class="field">
-            <label for="phone">Phone <span class="optional">(optional)</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric"
+          <div class="campo">
+            <label for="telefone">Telefone <span class="opcional">(opcional)</span></label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric"
               placeholder="(00) 00000-0000">
           </div>
         </div>
 
-        <fieldset class="field">
-          <legend class="field-label">I am a…</legend>
-          <div class="options">
-            <label class="option">
-              <input type="radio" name="role" value="prospective-student" required checked>
-              <span>Prospective student</span>
+        <fieldset class="campo">
+          <legend class="rotulo-campo">Eu sou…</legend>
+          <div class="opcoes">
+            <label class="opcao">
+              <input type="radio" name="perfil" value="prospective-student" required checked>
+              <span>Futuro aluno</span>
             </label>
-            <label class="option">
-              <input type="radio" name="role" value="current-student">
-              <span>Current student</span>
+            <label class="opcao">
+              <input type="radio" name="perfil" value="current-student">
+              <span>Aluno matriculado</span>
             </label>
-            <label class="option">
-              <input type="radio" name="role" value="parent-guardian">
-              <span>Parent or guardian</span>
+            <label class="opcao">
+              <input type="radio" name="perfil" value="parent-guardian">
+              <span>Pai, mãe ou responsável</span>
             </label>
-            <label class="option">
-              <input type="radio" name="role" value="alumnus">
-              <span>Alumnus</span>
+            <label class="opcao">
+              <input type="radio" name="perfil" value="alumnus">
+              <span>Ex-aluno</span>
             </label>
           </div>
         </fieldset>
       </fieldset>
 
       <fieldset>
-        <legend>Your message</legend>
+        <legend>Sua mensagem</legend>
 
-        <div class="field">
-          <label for="department">Department</label>
-          <select id="department" name="department" aria-describedby="department-error" required>
-            <option value="" disabled selected>Select a department</option>
-            <option value="admissions">Admissions and enrollment</option>
-            <option value="tuition">Tuition and scholarships</option>
-            <option value="registrar">Registrar's office</option>
-            <option value="internships-careers">Internships and careers</option>
-            <option value="it-support">IT support</option>
-            <option value="other">Other</option>
+        <div class="campo">
+          <label for="setor">Setor</label>
+          <select id="setor" name="setor" aria-describedby="erro-setor" required>
+            <option value="" disabled selected>Selecione um setor</option>
+            <option value="admissions">Admissão e matrícula</option>
+            <option value="tuition">Mensalidades e bolsas</option>
+            <option value="registrar">Secretaria acadêmica</option>
+            <option value="internships-careers">Estágios e carreiras</option>
+            <option value="it-support">Suporte de TI</option>
+            <option value="other">Outro</option>
           </select>
-          <small class="error" id="department-error">Please select a department.</small>
+          <small class="erro" id="erro-setor">Selecione um setor.</small>
         </div>
 
-        <div class="field">
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" maxlength="100" aria-describedby="subject-error" required>
-          <small class="error" id="subject-error">Please enter a subject.</small>
+        <div class="campo">
+          <label for="assunto">Assunto</label>
+          <input type="text" id="assunto" name="assunto" maxlength="100" aria-describedby="erro-assunto" required>
+          <small class="erro" id="erro-assunto">Informe o assunto.</small>
         </div>
 
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" minlength="20" maxlength="1000"
-            placeholder="Tell us how we can help…" aria-describedby="message-error counter" required></textarea>
-          <small class="error" id="message-error">Please write at least 20 characters.</small>
-          <small class="counter" id="counter" aria-live="polite">0 / 1000</small>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" minlength="20" maxlength="1000"
+            placeholder="Conte como podemos ajudar…" aria-describedby="erro-mensagem contador" required></textarea>
+          <small class="erro" id="erro-mensagem">Escreva pelo menos 20 caracteres.</small>
+          <small class="contador" id="contador" aria-live="polite">0 / 1000</small>
         </div>
       </fieldset>
 
-      <label class="consent">
-        <input type="checkbox" name="consent" required>
-        <span>I authorize Faculdade Horizonte to contact me about this request.</span>
+      <label class="consentimento">
+        <input type="checkbox" name="consentimento" required>
+        <span>Autorizo a Faculdade Horizonte a entrar em contato comigo sobre esta solicitação.</span>
       </label>
 
-      <p class="submit-error" id="submit-error" role="alert" hidden></p>
+      <p class="erro-envio" id="erro-envio" role="alert" hidden></p>
 
-      <button type="submit">Send message</button>
+      <button type="submit">Enviar mensagem</button>
     </form>
   </main>
 </body>

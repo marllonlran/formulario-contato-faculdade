@@ -1,142 +1,143 @@
-// API address used by the published site.
-// If left empty, submitting from the published site shows an error message.
-const PRODUCTION_API_URL = "https://api-production-4a282670.up.railway.app";
-const LOCAL_API_URL = "http://localhost:8080";
+// Endereço da API usado pelo site publicado.
+// Se ficar vazio, o envio pelo site publicado mostra uma mensagem de erro.
+const URL_API_PRODUCAO = "https://api-production-4a282670.up.railway.app";
+const URL_API_LOCAL = "http://localhost:8080";
 
-const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-const API_URL = IS_LOCAL ? LOCAL_API_URL : PRODUCTION_API_URL;
+const EM_AMBIENTE_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const URL_API = EM_AMBIENTE_LOCAL ? URL_API_LOCAL : URL_API_PRODUCAO;
 
-const GENERIC_ERROR = "We couldn't send your message. Please try again in a few minutes.";
-const STORAGE_KEY = "contact-name";
+const ERRO_GENERICO = "Não foi possível enviar sua mensagem. Tente novamente em alguns minutos.";
+const CHAVE_ARMAZENAMENTO = "nome-contato";
 
-function formatPhone(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 11);
-    const areaCode = digits.slice(0, 2);
-    const number = digits.slice(2);
+function formatarTelefone(valor) {
+    const digitos = valor.replace(/\D/g, "").slice(0, 11);
+    const ddd = digitos.slice(0, 2);
+    const numero = digitos.slice(2);
 
-    if (digits.length > 6) {
-        return `(${areaCode}) ${number.slice(0, -4)}-${number.slice(-4)}`;
+    if (digitos.length > 6) {
+        return `(${ddd}) ${numero.slice(0, -4)}-${numero.slice(-4)}`;
     }
 
-    if (digits.length > 2) {
-        return `(${areaCode}) ${number}`;
+    if (digitos.length > 2) {
+        return `(${ddd}) ${numero}`;
     }
 
-    return digits ? `(${digits}` : "";
+    return digitos ? `(${digitos}` : "";
 }
 
-function saveName(name) {
+function salvarNome(nome) {
     try {
-        sessionStorage.setItem(STORAGE_KEY, name);
+        sessionStorage.setItem(CHAVE_ARMAZENAMENTO, nome);
     } catch {
         return;
     }
 }
 
-function retrieveName() {
+function recuperarNome() {
     try {
-        const name = sessionStorage.getItem(STORAGE_KEY) ?? "";
-        sessionStorage.removeItem(STORAGE_KEY);
-        return name;
+        const nome = sessionStorage.getItem(CHAVE_ARMAZENAMENTO) ?? "";
+        sessionStorage.removeItem(CHAVE_ARMAZENAMENTO);
+        return nome;
     } catch {
         return "";
     }
 }
 
-function readContact(form) {
-    const contact = Object.fromEntries(new FormData(form));
+function lerDados(formulario) {
+    const dados = Object.fromEntries(new FormData(formulario));
 
-    for (const field in contact) {
-        contact[field] = contact[field].trim();
+    for (const campo in dados) {
+        dados[campo] = dados[campo].trim();
     }
 
-    contact.consent = form.elements["consent"].checked;
-    return contact;
+    dados.consentimento = formulario.elements["consentimento"].checked;
+    return dados;
 }
 
-// Returns null when the contact was saved, or the error text when it was not.
-async function sendContact(contact) {
-    if (!API_URL) {
-        return GENERIC_ERROR;
+// Devolve null quando o contato foi salvo ou o texto do erro quando não foi.
+async function enviarContato(dados) {
+    if (!URL_API) {
+        return ERRO_GENERICO;
     }
 
     try {
-        const response = await fetch(`${API_URL}/api/contacts`, {
+        const resposta = await fetch(`${URL_API}/api/contatos`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(contact),
+            body: JSON.stringify(dados),
         });
 
-        if (response.status === 201) {
+        if (resposta.status === 201) {
             return null;
         }
 
-        if (response.status === 400) {
-            const { message, errors } = await response.json();
-            return [message, ...Object.values(errors)].join(" ");
+        if (resposta.status === 400) {
+            const { mensagem, erros } = await resposta.json();
+            return [mensagem, ...Object.values(erros)].join(" ");
         }
 
-        return GENERIC_ERROR;
+        return ERRO_GENERICO;
     } catch {
-        return GENERIC_ERROR;
+        return ERRO_GENERICO;
     }
 }
 
-function setUpForm(form) {
-    const { message, phone, firstName } = form.elements;
-    const counter = document.getElementById("counter");
-    const submitButton = form.querySelector('button[type="submit"]');
-    const buttonText = submitButton.textContent;
-    const submitError = document.getElementById("submit-error");
+function configurarFormulario(formulario) {
+    const { mensagem, telefone } = formulario.elements;
+    const contador = document.getElementById("contador");
+    const botaoEnviar = formulario.querySelector('button[type="submit"]');
+    const textoBotao = botaoEnviar.textContent;
+    const erroEnvio = document.getElementById("erro-envio");
 
-    const updateCounter = () => {
-        counter.textContent = `${message.value.length} / ${message.maxLength}`;
+    const atualizarContador = () => {
+        contador.textContent = `${mensagem.value.length} / ${mensagem.maxLength}`;
     };
 
-    message.addEventListener("input", updateCounter);
-    updateCounter();
+    mensagem.addEventListener("input", atualizarContador);
+    atualizarContador();
 
-    phone.addEventListener("input", () => {
-        phone.value = formatPhone(phone.value);
+    telefone.addEventListener("input", () => {
+        telefone.value = formatarTelefone(telefone.value);
     });
 
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+    formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
 
-        submitError.hidden = true;
-        submitButton.disabled = true;
-        submitButton.textContent = "Sending…";
+        erroEnvio.hidden = true;
+        botaoEnviar.disabled = true;
+        botaoEnviar.textContent = "Enviando…";
 
-        const error = await sendContact(readContact(form));
+        const dados = lerDados(formulario);
+        const erro = await enviarContato(dados);
 
-        if (error) {
-            submitError.textContent = error;
-            submitError.hidden = false;
-            submitButton.disabled = false;
-            submitButton.textContent = buttonText;
+        if (erro) {
+            erroEnvio.textContent = erro;
+            erroEnvio.hidden = false;
+            botaoEnviar.disabled = false;
+            botaoEnviar.textContent = textoBotao;
             return;
         }
 
-        saveName(firstName.value.trim());
-        window.location.href = form.action;
+        salvarNome(dados.nome);
+        window.location.href = formulario.action;
     });
 }
 
-function setUpThankYouPage(nameSlot) {
-    const name = retrieveName();
+function configurarPaginaAgradecimento(espacoNome) {
+    const nome = recuperarNome();
 
-    if (name) {
-        nameSlot.textContent = `, ${name}`;
+    if (nome) {
+        espacoNome.textContent = `, ${nome}`;
     }
 }
 
-const contactForm = document.getElementById("contact-form");
-const successName = document.getElementById("success-name");
+const formularioContato = document.getElementById("formulario-contato");
+const nomeSucesso = document.getElementById("nome-sucesso");
 
-if (contactForm) {
-    setUpForm(contactForm);
+if (formularioContato) {
+    configurarFormulario(formularioContato);
 }
 
-if (successName) {
-    setUpThankYouPage(successName);
+if (nomeSucesso) {
+    configurarPaginaAgradecimento(nomeSucesso);
 }

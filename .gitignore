@@ -1,4 +1,4 @@
-# Operating system
+# Sistema operacional
 Thumbs.db
 desktop.ini
 .DS_Store
@@ -7,10 +7,10 @@ desktop.ini
 .vscode/
 .idea/
 
-# Dependencies (in case a tool is added later)
+# Dependências (caso alguma ferramenta seja adicionada no futuro)
 node_modules/
 
-# Secrets
+# Segredos
 .env
 .env.*
 *senhas*.txt

@@ -1,63 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <title>Messages — Admin</title>
+  <title>Mensagens — Administração</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/admin/admin.css">
-  <script src="/admin/common.js" defer></script>
-  <script src="/admin/dashboard.js" defer></script>
+  <script src="/admin/comum.js" defer></script>
+  <script src="/admin/painel.js" defer></script>
 </head>
 
 <body>
-  <main class="page">
-    <header class="top-bar">
+  <main class="pagina">
+    <header class="topo">
       <div>
-        <h1>Messages</h1>
-        <p class="secondary" id="summary" role="status">Loading…</p>
+        <h1>Mensagens</h1>
+        <p class="secundario" id="resumo" role="status">Carregando…</p>
       </div>
-      <button class="subtle" id="log-out" type="button">Log out</button>
+      <button class="discreto" id="sair" type="button">Sair</button>
     </header>
 
-    <div class="toolbar">
-      <label class="filter"><input type="checkbox" id="unread-only"> Show unread only</label>
-      <button class="subtle" id="refresh" type="button">Refresh</button>
+    <div class="ferramentas">
+      <label class="filtro"><input type="checkbox" id="somente-nao-lidas"> Mostrar só as não lidas</label>
+      <button class="discreto" id="atualizar" type="button">Atualizar</button>
     </div>
 
-    <p class="error-notice" id="error" role="alert" hidden></p>
-    <div id="list"></div>
-    <p class="card empty" id="empty" hidden>No messages here.</p>
-    <button class="subtle" id="load-more" type="button" hidden>Load more</button>
+    <p class="aviso-erro" id="erro" role="alert" hidden></p>
+    <div id="lista"></div>
+    <p class="cartao vazio" id="vazio" hidden>Nenhuma mensagem por aqui.</p>
+    <button class="discreto" id="carregar-mais" type="button" hidden>Carregar mais</button>
   </main>
 
-  <template id="message-template">
-    <details class="card message">
+  <template id="modelo-mensagem">
+    <details class="cartao mensagem">
       <summary>
-        <span class="title-row">
-          <span class="name"></span>
-          <span class="tag">New</span>
-          <time class="secondary"></time>
+        <span class="linha-titulo">
+          <span class="nome"></span>
+          <span class="etiqueta">Nova</span>
+          <time class="secundario"></time>
         </span>
-        <span class="subject"></span>
-        <span class="department secondary"></span>
+        <span class="assunto"></span>
+        <span class="setor secundario"></span>
       </summary>
-      <p class="body-text"></p>
+      <p class="texto"></p>
       <dl>
-        <dt>Email</dt>
+        <dt>E-mail</dt>
         <dd class="email"></dd>
-        <dt>Phone</dt>
-        <dd class="phone"></dd>
-        <dt>Role</dt>
-        <dd class="role"></dd>
+        <dt>Telefone</dt>
+        <dd class="telefone"></dd>
+        <dt>Perfil</dt>
+        <dd class="perfil"></dd>
       </dl>
-      <div class="actions">
-        <a class="button reply">Reply</a>
-        <button class="subtle toggle-read" type="button"></button>
-        <button class="subtle danger delete" type="button">Delete</button>
+      <div class="acoes">
+        <a class="botao responder">Responder</a>
+        <button class="discreto alternar-lida" type="button"></button>
+        <button class="discreto perigo excluir" type="button">Excluir</button>
       </div>
     </details>
   </template>

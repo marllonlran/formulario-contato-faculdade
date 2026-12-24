@@ -1,4 +1,4 @@
-package br.com.horizonte.contact.controller;
+package br.com.horizonte.contato.controller;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,24 +11,24 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.horizonte.contact.dto.ErrorResponse;
+import br.com.horizonte.contato.dto.ErroResposta;
 
 @RestControllerAdvice
-public class ErrorHandler {
+public class TratadorDeErros {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorResponse handleValidation(MethodArgumentNotValidException exception) {
-        Map<String, String> errors = new LinkedHashMap<>();
-        for (FieldError error : exception.getBindingResult().getFieldErrors()) {
-            errors.putIfAbsent(error.getField(), error.getDefaultMessage());
+    public ErroResposta tratarValidacao(MethodArgumentNotValidException excecao) {
+        Map<String, String> erros = new LinkedHashMap<>();
+        for (FieldError erro : excecao.getBindingResult().getFieldErrors()) {
+            erros.putIfAbsent(erro.getField(), erro.getDefaultMessage());
         }
-        return new ErrorResponse("Please check the form fields.", errors);
+        return new ErroResposta("Confira os campos do formulário.", erros);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorResponse handleInvalidJson(HttpMessageNotReadableException exception) {
-        return new ErrorResponse("The request body is empty or is not valid JSON.", Map.of());
+    public ErroResposta tratarJsonInvalido(HttpMessageNotReadableException excecao) {
+        return new ErroResposta("O corpo da requisição está vazio ou não é um JSON válido.", Map.of());
     }
 }
